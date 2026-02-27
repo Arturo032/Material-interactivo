@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Autoevaluación</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff9f0;
+    font-family: 'Nunito', sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body { background: white; padding: 0; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none !important; border: 2px solid #e0d0ff !important; }
+    .question-option:hover { transform: none !important; }
+    @page { margin: 1cm; size: A4; }
+  }
+
+  /* ===== TOOLBAR ===== */
+  .toolbar {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+  .btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .btn:hover { transform: scale(1.05); }
+  .btn-print { background: #7c5cbf; color: white; }
+  .btn-reset { background: #f0ede8; color: #555; }
+
+  /* ===== CARD ===== */
+  .card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(124,92,191,0.15);
+    padding-bottom: 28px;
+  }
+
+  /* ===== HEADER ===== */
+  .card-header {
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6b9d 50%, #c44dff 100%);
+    padding: 28px 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 20px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .star-row { font-size: 26px; margin-bottom: 6px; letter-spacing: 4px; }
+  .card-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    line-height: 1.1;
+  }
+  .card-header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* ===== INFO ROWS ===== */
+  .info-row {
+    display: flex;
+    gap: 12px;
+    padding: 18px 28px 0;
+    flex-wrap: wrap;
+  }
+  .info-field {
+    flex: 1;
+    min-width: 140px;
+  }
+  .info-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9b8ab0;
+    margin-bottom: 4px;
+  }
+  .info-field .line {
+    border: none;
+    border-bottom: 2.5px dashed #d4c8ee;
+    width: 100%;
+    height: 28px;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+  }
+  .info-field .line:focus { border-color: #7c5cbf; }
+
+  /* ===== INSTRUCTION ===== */
+  .instruction {
+    margin: 18px 28px 0;
+    background: #fff3cd;
+    border: 2px solid #ffd966;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .instruction .icon { font-size: 28px; flex-shrink: 0; }
+  .instruction p { font-size: 15px; font-weight: 700; color: #5a4200; line-height: 1.4; }
+
+  /* ===== QUESTIONS ===== */
+  .questions { padding: 14px 28px 0; }
+
+  .question-block {
+    margin-bottom: 18px;
+    background: #faf8ff;
+    border-radius: 20px;
+    padding: 16px 18px;
+    border: 2px solid #ede5ff;
+    transition: border-color 0.2s;
+  }
+  .question-block.answered { border-color: #a78bfa; background: #f5f0ff; }
+
+  .question-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-icon { font-size: 26px; flex-shrink: 0; }
+  .q-num {
+    background: #7c5cbf;
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .q-label {
+    font-size: 17px;
+    font-weight: 900;
+    color: #2d1f5e;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .question-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 16px;
+    border: 3px solid transparent;
+    transition: all 0.18s;
+    background: white;
+    min-width: 80px;
+    user-select: none;
+  }
+  .question-option:hover { transform: scale(1.08); border-color: #a78bfa; background: #f5f0ff; }
+  .question-option.selected { border-color: #7c5cbf; background: #ede5ff; transform: scale(1.06); }
+
+  .option-emoji { font-size: 44px; line-height: 1; }
+  .option-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b5b95;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Color per option value */
+  .question-option[data-val="1"].selected { border-color: #f87171; background: #fff0f0; }
+  .question-option[data-val="2"].selected { border-color: #fb923c; background: #fff4ee; }
+  .question-option[data-val="3"].selected { border-color: #facc15; background: #fffce8; }
+  .question-option[data-val="4"].selected { border-color: #4ade80; background: #f0fff6; }
+  .question-option[data-val="5"].selected { border-color: #22d3ee; background: #f0fbff; }
+
+  /* ===== TEACHER SECTION ===== */
+  .teacher-section {
+    margin: 22px 28px 0;
+    background: #f0fff9;
+    border: 2px dashed #34d399;
+    border-radius: 20px;
+    padding: 16px 18px;
+  }
+  .teacher-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .teacher-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .teacher-line {
+    border: none;
+    border-bottom: 2px solid #a7f3d0;
+    background: transparent;
+    width: 100%;
+    height: 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+  }
+  .teacher-line:focus { outline: none; border-color: #10b981; }
+
+  /* ===== RESULT BAR ===== */
+  .result-bar {
+    margin: 20px 28px 0;
+    background: #f5f0ff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    text-align: center;
+    display: none;
+  }
+  .result-bar.visible { display: block; }
+  .result-bar p { font-size: 14px; font-weight: 700; color: #5b3fa0; }
+  .result-emoji { font-size: 36px; margin-bottom: 4px; }
+
+  /* ===== FOOTER ===== */
+  .card-footer {
+    margin: 18px 28px 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #b0a0c8;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .hearts { letter-spacing: 3px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button class="btn btn-reset" onclick="resetAll()">🔄 Limpiar</button>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="card-header">
+    <div class="star-row">⭐ 🌟 ⭐ 🌟 ⭐</div>
+    <h1>¡Mi Autoevaluación!</h1>
+    <p>¿Cómo me fue hoy? ✏️</p>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-row">
+    <div class="info-field">
+      <label>👤 Mi nombre</label>
+      <input class="line" type="text" placeholder="_______________">
+    </div>
+    <div class="info-field">
+      <label>📅 Fecha</label>
+      <input class="line" type="text" placeholder="_______________">
+    </div>
+    <div class="info-field">
+      <label>📚 Materia</label>
+      <input class="line" type="text" placeholder="_______________">
+    </div>
+  </div>
+
+  <!-- INSTRUCTION -->
+  <div class="instruction">
+    <div class="icon">👆</div>
+    <p>¡Encierra la carita que muestre cómo te sentiste!</p>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="questions">
+
+    <!-- Q1 -->
+    <div class="question-block" id="q1">
+      <div class="question-text">
+        <span class="q-num">1</span>
+        <span class="q-icon">🧠</span>
+        <span class="q-label">¿Entendí lo que aprendimos hoy?</span>
+      </div>
+      <div class="options">
+        <div class="question-option" data-q="1" data-val="1" onclick="select(this)">
+          <span class="option-emoji">😵</span>
+          <span class="option-label">Nada</span>
+        </div>
+        <div class="question-option" data-q="1" data-val="3" onclick="select(this)">
+          <span class="option-emoji">🤔</span>
+          <span class="option-label">Un poco</span>
+        </div>
+        <div class="question-option" data-q="1" data-val="5" onclick="select(this)">
+          <span class="option-emoji">🤩</span>
+          <span class="option-label">¡Muy bien!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block" id="q2">
+      <div class="question-text">
+        <span class="q-num">2</span>
+        <span class="q-icon">💪</span>
+        <span class="q-label">¿Me esforcé y puse atención?</span>
+      </div>
+      <div class="options">
+        <div class="question-option" data-q="2" data-val="1" onclick="select(this)">
+          <span class="option-emoji">😴</span>
+          <span class="option-label">No mucho</span>
+        </div>
+        <div class="question-option" data-q="2" data-val="3" onclick="select(this)">
+          <span class="option-emoji">🙂</span>
+          <span class="option-label">A veces</span>
+        </div>
+        <div class="question-option" data-q="2" data-val="5" onclick="select(this)">
+          <span class="option-emoji">🦸</span>
+          <span class="option-label">¡Siempre!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" id="q3">
+      <div class="question-text">
+        <span class="q-num">3</span>
+        <span class="q-icon">🤝</span>
+        <span class="q-label">¿Me porté bien con mis compañeros?</span>
+      </div>
+      <div class="options">
+        <div class="question-option" data-q="3" data-val="1" onclick="select(this)">
+          <span class="option-emoji">😬</span>
+          <span class="option-label">No tanto</span>
+        </div>
+        <div class="question-option" data-q="3" data-val="3" onclick="select(this)">
+          <span class="option-emoji">😐</span>
+          <span class="option-label">Regular</span>
+        </div>
+        <div class="question-option" data-q="3" data-val="5" onclick="select(this)">
+          <span class="option-emoji">😄</span>
+          <span class="option-label">¡Muy bien!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" id="q4">
+      <div class="question-text">
+        <span class="q-num">4</span>
+        <span class="q-icon">🎨</span>
+        <span class="q-label">¿Me gustó la actividad de hoy?</span>
+      </div>
+      <div class="options">
+        <div class="question-option" data-q="4" data-val="1" onclick="select(this)">
+          <span class="option-emoji">😕</span>
+          <span class="option-label">No me gustó</span>
+        </div>
+        <div class="question-option" data-q="4" data-val="3" onclick="select(this)">
+          <span class="option-emoji">🙃</span>
+          <span class="option-label">Más o menos</span>
+        </div>
+        <div class="question-option" data-q="4" data-val="5" onclick="select(this)">
+          <span class="option-emoji">🥳</span>
+          <span class="option-label">¡Me encantó!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" id="q5">
+      <div class="question-text">
+        <span class="q-num">5</span>
+        <span class="q-icon">🌈</span>
+        <span class="q-label">¿Cómo me siento al terminar?</span>
+      </div>
+      <div class="options">
+        <div class="question-option" data-q="5" data-val="1" onclick="select(this)">
+          <span class="option-emoji">😞</span>
+          <span class="option-label">Triste</span>
+        </div>
+        <div class="question-option" data-q="5" data-val="3" onclick="select(this)">
+          <span class="option-emoji">😌</span>
+          <span class="option-label">Tranquilo/a</span>
+        </div>
+        <div class="question-option" data-q="5" data-val="5" onclick="select(this)">
+          <span class="option-emoji">🌟</span>
+          <span class="option-label">¡Feliz!</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- RESULT (screen only) -->
+  <div class="result-bar no-print" id="resultBar">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <p id="resultText"></p>
+  </div>
+
+  <!-- TEACHER -->
+  <div class="teacher-section">
+    <div class="teacher-label">✏️ Nota del/la maestro/a</div>
+    <div class="teacher-lines">
+      <input class="teacher-line" type="text" placeholder="________________________________">
+      <input class="teacher-line" type="text" placeholder="________________________________">
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <div class="hearts">💜 💛 💚 💙 🧡</div>
+    ¡Muy bien por evaluarte! Eso es de personas inteligentes 🌟
+  </div>
+
+</div>
+
+<script>
+  const answers = {};
+
+  function select(el) {
+    const q = el.dataset.q;
+    const val = el.dataset.val;
+    // Deselect siblings
+    el.closest('.options').querySelectorAll('.question-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.closest('.question-block').classList.add('answered');
+    answers[q] = parseInt(val);
+    updateResult();
+  }
+
+  function updateResult() {
+    const total = Object.values(answers).length;
+    if (total < 5) return;
+    const sum = Object.values(answers).reduce((a, b) => a + b, 0);
+    const avg = sum / total;
+    const bar = document.getElementById('resultBar');
+    bar.classList.add('visible');
+    let emoji, text;
+    if (avg >= 4.5) { emoji = '🏆🌟'; text = '¡Eres increíble! ¡Lo hiciste genial hoy!'; }
+    else if (avg >= 3)  { emoji = '👍😊'; text = '¡Buen trabajo! Mañana lo harás aún mejor.'; }
+    else               { emoji = '💪🤗'; text = '¡No te rindas! Cada día aprendemos algo nuevo.'; }
+    document.getElementById('resultEmoji').textContent = emoji;
+    document.getElementById('resultText').textContent = text;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.question-option').forEach(o => o.classList.remove('selected'));
+    document.querySelectorAll('.question-block').forEach(b => b.classList.remove('answered'));
+    document.querySelectorAll('input').forEach(i => i.value = '');
+    Object.keys(answers).forEach(k => delete answers[k]);
+    document.getElementById('resultBar').classList.remove('visible');
+  }
+</script>
+
+</body>
+</html>
